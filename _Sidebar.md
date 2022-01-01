@@ -1,38 +1,38 @@
-# Documentation
+# NestJS Starter Kit
 
 - Motivation & Concept
 - Usage
 - Features
   - File structure
   - Dependencies
-- Generate
+- Scaffolding
 
 ## Integrations
   
-### GraphqlPrismaIntegrationModule
+### ***GraphqlPrismaIntegration***
 
 - Features
   - File structure
   - Dependencies
-- Generate
+- Scaffolding
 
-### RestMongooseIntegrationModule
-
-- Features
-  - File structure
-  - Dependencies
-- Generate
-
-### RestPrismaIntegrationModule
+### ***RestMongooseIntegration***
 
 - Features
   - File structure
   - Dependencies
-- Generate
+- Scaffolding
 
-### RestTypeormIntegrationModule
+### ***RestPrismaIntegration***
 
 - Features
   - File structure
   - Dependencies
-- Generate
+- Scaffolding
+
+### ***RestTypeormIntegration***
+
+- Features
+  - File structure
+  - Dependencies
+- Scaffolding
