@@ -1,1 +1,1 @@
-NestJS Starter Kit 0.0.1 Documentation
+NestJS Starter Kit 0.0.1 documentation
