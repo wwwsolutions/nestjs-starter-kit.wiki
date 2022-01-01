@@ -1,18 +1,16 @@
-# Custom sidebar
+# Documentation
 
-- level_1
-  - level_1_2
-    - level_1_2_3
-- level_1
-  - level_1_2
-  - level_1_2
-    - level_1_2_3
-    - level_1_2_3
-      - level_1_2_3_4
-      - level_1_2_3_4
-  - level_1_2
-  - level_1_2
-    - level_1_2_3
-    - level_1_2_3
-    - level_1_2_3
-    - level_1_2_3
+- Motivation & Concept
+- Usage
+- Features
+  - File structure
+  - Dependencies
+- Generate
+
+## Integrations
+  
+- GraphqlPrismaIntegrationModule
+- Features
+  - File structure
+  - Dependencies
+- Generate
