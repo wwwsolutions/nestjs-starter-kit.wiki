@@ -2,11 +2,11 @@
 
 - File structure
 - Dependencies
-- Scaffolding
+- Scaffold
 
 ## Configurations
 
-### api-config-app
+### [api-config-app](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-config-app)
 
 - About
 - Install
@@ -21,7 +21,7 @@
   - `index.ts`
   - `project.json`
 
-### api-config-features
+### [api-config-features](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-config-features)
 
 - About
 - Install
@@ -36,39 +36,34 @@
   - `index.ts`
   - `project.json`
 
+### [api-config-docker](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-config-docker)
 
-### api-config-docker
+- About
+- Install
+- Scaffold
+- Files
+  - `xxxxxxxxxxxx`
 
-### api-config-codegen
+### [api-config-codegen](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-config-codegen)
 
+- About
+- Install
+- Scaffold
+- Files
+  - `xxxxxxxxxxxx`
 
+### [GraphqlPrismaIntegration](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-graphql-prisma-integration)
 
-## Integrations
-  
-### ***GraphqlPrismaIntegration***
+- About
+- Install
+- Scaffold
+- Files
+  - `xxxxxxxxxxxx`
 
-- Features
-  - File structure
-  - Dependencies
-- Scaffolding
+### [RestMongooseIntegration](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-rest-mongoose-integration)
 
-### ***RestMongooseIntegration***
-
-- Features
-  - File structure
-  - Dependencies
-- Scaffolding
-
-### ***RestPrismaIntegration***
-
-- Features
-  - File structure
-  - Dependencies
-- Scaffolding
-
-### ***RestTypeormIntegration***
-
-- Features
-  - File structure
-  - Dependencies
-- Scaffolding
+- About
+- Install
+- Scaffold
+- Files
+  - `xxxxxxxxxxxx`
