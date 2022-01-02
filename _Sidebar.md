@@ -1,21 +1,21 @@
 # [NestJS Starter Kit](https://github.com/wwwsolutions/nestjs-starter-kit/wiki)
 
 - [Usage](https://github.com/wwwsolutions/nestjs-starter-kit/wiki#usage)
-- Features
-- Motivation
-- API Integrations List
-- File structure
-- Dependencies
-- Scaffold
+- [Features](https://github.com/wwwsolutions/nestjs-starter-kit/wiki#features)
+- [Motivation](https://github.com/wwwsolutions/nestjs-starter-kit/wiki#motivation)
+- [API Integrations List](https://github.com/wwwsolutions/nestjs-starter-kit/wiki#api-integrations-list)
+- [File structure](https://github.com/wwwsolutions/nestjs-starter-kit/wiki#file-structure)
+- [Dependencies](https://github.com/wwwsolutions/nestjs-starter-kit/wiki#dependencies)
+- [Scaffold](https://github.com/wwwsolutions/nestjs-starter-kit/wiki#scaffold)
 
 ## Configurations
 
 ### [api-config-app](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-config-app)
 
-- About
-- Install
-- Scaffold
-- Files
+- [About](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-config-app#about)
+- [Install](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-config-app#install)
+- [Scaffold](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-config-app#scaffold)
+- [Files](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-config-app#files)
   - `api-config-app.module.ts`
   - `validation.schema.ts`
   - `constants.ts`

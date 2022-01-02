@@ -13,7 +13,7 @@ Nx Monorepo **NestJS** starter with various **RestAPI** and **GraphQL** integrat
 [<img alt="TypeScript" src="https://img.shields.io/github/package-json/dependency-version/bkonkle/nestjs-example-caster-api/dev/typescript?logo=typescript&style=flat&color=3178c6" />](https://www.typescriptlang.org/)
 [<img alt="Nest.js" src="https://img.shields.io/github/package-json/dependency-version/bkonkle/nestjs-example-caster-api/@nestjs/core?logo=nestjs&style=flat&color=ea2845" />](https://nestjs.com/)
 
-`Nx`, `Typescript`, `NestJS`, `Docker`, `Husky`
+`Typescript`, `Nx`, `NestJS`, `Docker`, `Husky`
 
 ## Usage
 
@@ -32,7 +32,7 @@ Nx Monorepo **NestJS** starter with various **RestAPI** and **GraphQL** integrat
 
 Why and so on and on an on...
 
-## API Integrations
+## API Integrations List
 
 ### [**_GraphqlPrismaIntegrationModule_**](xyz)
 
