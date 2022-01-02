@@ -1,11 +1,47 @@
 # NestJS Starter Kit
 
-- Motivation & Concept
-- Usage
-- Features
-  - File structure
-  - Dependencies
+- File structure
+- Dependencies
 - Scaffolding
+
+## Configurations
+
+### api-config-app
+
+- About
+- Install
+- Scaffold
+- Files
+  - `api-config-app.module.ts`
+  - `validation.schema.ts`
+  - `constants.ts`
+  - `environment.configuration.ts`
+  - `app.configuration.ts`  
+  - `winston.configuration.ts`  
+  - `index.ts`
+  - `project.json`
+
+### api-config-features
+
+- About
+- Install
+- Scaffold
+- Files
+  - `api-config-features.module.ts`
+  - `validation.schema.ts`
+  - `constants.ts`
+  - `environment.configuration.ts`
+  - `app.configuration.ts`  
+  - `winston.configuration.ts`  
+  - `index.ts`
+  - `project.json`
+
+
+### api-config-docker
+
+### api-config-codegen
+
+
 
 ## Integrations
   
