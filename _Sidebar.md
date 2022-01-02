@@ -1,5 +1,9 @@
-# NestJS Starter Kit
+# [NestJS Starter Kit](https://github.com/wwwsolutions/nestjs-starter-kit/wiki)
 
+- [Usage](https://github.com/wwwsolutions/nestjs-starter-kit/wiki#usage)
+- Features
+- Motivation
+- API Integrations List
 - File structure
 - Dependencies
 - Scaffold
