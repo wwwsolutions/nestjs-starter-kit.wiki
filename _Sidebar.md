@@ -85,7 +85,7 @@
 
 ## API Integrations
 
-### [`GraphqlPrismaIntegration](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-graphql-prisma-integration)
+### [GraphqlPrismaIntegration](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-graphql-prisma-integration)
 
-### [`RestMongooseIntegration](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-rest-mongoose-integration)
+### [RestMongooseIntegration](https://github.com/wwwsolutions/nestjs-starter-kit/wiki/api-rest-mongoose-integration)
 
