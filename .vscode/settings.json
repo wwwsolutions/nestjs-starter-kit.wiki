@@ -1,7 +1,14 @@
 {
-    "workbench.colorCustomizations": {
-        "activityBar.background": "#7a2300",
-        "titleBar.activeBackground": "#bb3804",
-        "titleBar.activeForeground": "#FDFDFF"
-    }
+  "workbench.colorCustomizations": {
+    "activityBar.background": "#7a2300",
+    "titleBar.activeBackground": "#bb3804",
+    "titleBar.activeForeground": "#FDFDFF"
+  },
+  "markdownlint.config": {
+    "default": true,
+    "MD001": false,
+    "MD024": { "siblings_only": true },
+    "MD004": { "style": "consistent" },
+    "MD040": false
+  }
 }
