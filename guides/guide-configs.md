@@ -24,13 +24,11 @@ This is a configuration library powered by ___@nestjs/config___ and ___Joi___. I
       - ___[api-config-app.module.ts](xxx)___
       - ___[validation.schema.ts](xxx)___
     - ___[index.ts](xxx)___
-  - ___[project.json](xxx)___
-  - ___[package.json](xxx)___
 
 ### Usage
 
 - __environment variables:__
-  - ___add environment variables in `.env.*` files.___
+  - ___add/edit environment variables in `.env.*` files.___
 
 - __validation and defaults:__
   - ___add/edit validation rules for environment variables in `validation.schema.ts` file.___
@@ -44,7 +42,7 @@ This is a configuration library powered by ___@nestjs/config___ and ___Joi___. I
 
 This is a configuration library powered by ___@nestjs/config___ and ___Joi___. It loads ___environment variables___ from `.env.*` files and uses ___validation.schema___ for validation which is also used to set default values. Finally, it exposes `ApiConfigFeaturesModule` and different configurations which can be consumed in different ways by the application.
 
-> This library is optional.
+> Configurations in this library are optional.
 
 ### Structure
 
@@ -63,13 +61,11 @@ This is a configuration library powered by ___@nestjs/config___ and ___Joi___. I
       - ___[api-config-features.module.ts](xxx)___
       - ___[validation.schema.ts](xxx)___
     - ___[index.ts](xxx)___
-  - ___[project.json](xxx)___
-  - ___[package.json](xxx)___
 
 ### Usage
 
 - __environment variables:__
-  - ___add environment variables in `.env.*` files.___
+  - ___add/edit environment variables in `.env.*` files.___
 
 - __validation and defaults:__
   - ___add/edit validation rules for environment variables in `validation.schema.ts` file.___
@@ -84,9 +80,53 @@ This is a configuration library powered by ___@nestjs/config___ and ___Joi___. I
 
 ## `api-config-docker`
 
-Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+STATUS: unfinished
+
+This is a custom virtualization library powered by ___Nx commands___ and ___docker-compose___. The purpose of the library is to serve as a container for docker-compose config fragments which can be combined and executed to build a final docker-compose files in different contexts. It exposes no modules and no configurations.
 
 ### Structure
+
+- __`libs/api/config/docker`__
+  - __`src`__
+    - __`ci`__
+    - __`development`__
+      - __`seeds`__
+      - ___[Dockerfile.multistage](xxx)___
+      - ___[base.yaml](xxx)___
+      - ___[environment.yaml](xxx)___
+      - ___[networks.yaml](xxx)___
+      - ___[ports.yaml](xxx)___
+      - ___[volumes.yaml](xxx)___
+    - __`production`__
+    - __`staging`__
+    - __`test`__
+  - ___[project.json](xxx)___
+
+### Workflow
+
+#### Generate docker-compose file and execute
+
+> It generates __`.docker/generated/docker-compose-stack.development.yaml`__ file and execute it by building images and starting containers in detached mode for corresponding context.
+
+- __run command sequence:__
+  - ___nx run api-config-docker:compose --mode=development___
+  - ___nx run api-config-docker:up --mode=development___
+
+#### Stop containers and clean up
+
+> It stops containers and removes volumes and then cleans up by removing __`.docker/generated/docker-compose-stack.development.yaml`__ file for corresponding context.
+
+- __run command sequence:__
+  - ___nx run api-config-docker:down --mode=development___
+  - ___nx run api-config-docker:clean --mode=development___
+
+### Motivation
+
+Why did I organized it in this manner?
+
+- modularization - to isolate all virtualization script in one place.
+- practicality - good riddance to npm script clutter
+- flexibility - comes with utilization of Nx commands
 
 ---
 
