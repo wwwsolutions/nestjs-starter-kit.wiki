@@ -4,7 +4,7 @@
 
 ## Create default admin functionality
 
-> Common pattern. Upon initialization application loads default admin from environment and saves it into database.
+> This is a common pattern. Upon initialization application loads default admin from environment and saves it into database.
 
 ### Create admin configuration
 
@@ -32,7 +32,7 @@
   api/config/features/src/lib/configs/admin.configuration.ts
   --------------------------------------------------------------- */
 
-  // REQUIRED
+  // OPTIONAL
   ADMIN_EMAIL: Joi.string()
     .email()
     .default('admin@example.com')
@@ -85,7 +85,7 @@ import { adminConfiguration } from '../configs/admin.configuration';
 export const businessLogicConfigs: any = [adminConfiguration];
 ```
 
-##### __EXPOSE CONFIGURATION__
+##### __EXPOSE__
 
 ```ts
 // libs/api/config/features/src/index.ts
