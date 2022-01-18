@@ -1,8 +1,8 @@
-# Domain/Business-logic Example
+# Domains | Business logic
 
-> from Prisma-GraphQL integration
+> Example from Prisma-GraphQL integration
 
-## Users
+## Users Domain
 
 > Each library has a single responsibility
 
@@ -27,13 +27,17 @@
         - ___[users.resolver.ts](xxx)___
       - ___[index.ts](xxx)___
 
-### `api-domain-users-feature`
+### `api-domain-users-feature` lib
 
-Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+This is base domain library which holds, in this case, some ___resolvers___.
 
-### `api-domain-users-data-access`
+### `api-domain-users-data-access` lib
 
-Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+Contains domain's __data layer__ and exposes:
+
+- ___ApiGraphqlUsersDataAccessModule___
+- ___UsersService___
+- ___models___
 
 ## Create domain
 
