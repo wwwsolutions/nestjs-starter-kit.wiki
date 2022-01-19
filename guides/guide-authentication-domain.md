@@ -7,6 +7,14 @@
 > Each library has a single responsibility.
 > Authentication is utilized via JWT token.
 
+### Install Dependencies
+
+```npm
+npm install @nestjs/passport passport-jwt passport-local
+
+npm i -D @types/passport-jwt @types/passport-local
+```
+
 ### Structure
 
 - __`libs/api/domain/authentication`__ **DOMAIN**
@@ -34,19 +42,9 @@
         - ___[api-domain-authentication-feature.module.ts](xxx)___
       - ___[index.ts](xxx)___
 
-### __INSTALL PACKAGES__
+## `jwt configuration`
 
-```npm
-npm install @nestjs/passport@^8.0.1 passport-jwt@^4.0.0 passport-local@^1.0.0
-
-npm i -D @types/passport-jwt@^3.0.6 @types/passport-local@^1.0.34
-```
-
----
-
-### `jwt configuration`
-
-##### __ADD ENV VARIABLES__
+##### _ADD ENV VARIABLES_
 
 ```yaml
 # apps/api/.env.development
@@ -63,7 +61,7 @@ JWT_SECRET='My$deepest$Secret#123456789'
 # JWT_SIGN_OPTIONS_EXPIRES_IN=3600
 ```
 
-##### __ADD VALIDATION__
+##### _ADD VALIDATION_
 
 ```yaml
 # libs/api/config/features/src/lib/validation.schema.ts
@@ -91,7 +89,7 @@ JWT_SECRET='My$deepest$Secret#123456789'
     .description('JWT sign options expires'),
 ```
 
-##### __CREATE CONFIGURATION FILE__
+##### _CREATE CONFIGURATION FILE_
 
 ```ts
 // libs/api/config/features/src/lib/configs/jwt.configuration.ts
@@ -120,7 +118,7 @@ export const InjectJwtConfig = () => Inject(jwtConfiguration.KEY);
 
 ```
 
-##### __REGISTER CONFIGURATION__
+##### _REGISTER CONFIGURATION_
 
 ```ts
 // libs/api/config/features/src/lib/registrations/business-logic-configs.registration.ts
@@ -130,7 +128,7 @@ import { jwtConfiguration } from '../configs/jwt.configuration';
 export const businessLogicConfigs: any = [jwtConfiguration];
 ```
 
-##### __EXPOSE CONFIGURATION__
+##### _EXPOSE CONFIGURATION_
 
 ```ts
 // libs/api/config/features/src/index.ts
@@ -140,7 +138,7 @@ export * from './lib/configs/jwt.configuration';
 
 ---
 
-### `api-domain-authentication-feature`
+## `api-domain-authentication-feature`
 
 This is base domain library which holds:
 
@@ -149,13 +147,13 @@ This is base domain library which holds:
 - ___resolvers___
 - ___strategies___
 
-##### __GENERATE__
+##### _GENERATE_
 
 ```bash
 nx generate @nrwl/nest:library --name=feature --directory=api/domain/authentication --buildable --standaloneConfig --strict --tags=type:feature,scope:api --no-interactive
 ```
 
-##### __EDIT FILES__
+##### _EDIT FILES_
 
 ```ts
 // libs/api/domain/authentication/feature/src/lib/api-domain-authentication-feature.module.ts
@@ -202,7 +200,7 @@ import { GqlAuthGuard } from './guards/gql-auth.guard';
 export class ApiDomainAuthenticationFeatureModule {}
 ```
 
-##### __CREATE FILES__
+##### _CREATE FILES_
 
 ```ts
 // libs/api/domain/authentication/feature/src/lib/decorators/ctx-user.decorator.ts
@@ -358,7 +356,7 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
 }
 ```
 
-##### __EXPOSE PUBLIC API__
+##### _EXPOSE PUBLIC API_
 
 ```ts
 // libs/api/domain/authentication/feature/src/index.ts
@@ -366,7 +364,7 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
 export * from './lib/api-domain-authentication-feature.module';
 ```
 
-### `api-domain-authentication-data-access`
+## `api-domain-authentication-data-access`
 
 Contains domain's __data layer__ and exposes:
 
@@ -374,13 +372,13 @@ Contains domain's __data layer__ and exposes:
 - ___AuthenticationService___
 - ___models___
 
-##### __GENERATE__
+##### _GENERATE_
 
 ```bash
 nx generate @nrwl/nest:library --name=data-access --directory=api/domain/authentication --buildable --standaloneConfig --strict --tags=type:data-access,scope:api --no-interactive
 ```
 
-##### __EDIT FILES__
+##### _EDIT FILES_
 
 ```ts
 // libs/api/domain/authentication/data-access/src/lib/api-domain-authentication-data-access.module.ts
@@ -405,7 +403,7 @@ export class ApiDomainAuthenticationDataAccessModule {}
 // xxxxxxxxxxxx
 ```
 
-##### __CREATE FILES__
+##### _CREATE FILES_
 
 ```ts
 // libs/api/domain/authentication/data-access/src/lib/authentication.service.ts
@@ -538,7 +536,7 @@ export class Jwt {
 }
 ```
 
-##### __EXPOSE PUBLIC API__
+##### _EXPOSE PUBLIC API_
 
 ```ts
 // libs/api/domain/authentication/data-access/src/index.ts
@@ -550,7 +548,7 @@ export * from './lib/models/jwt.model;
 
 ---
 
-### __REGISTER DOMAIN__
+### _REGISTER DOMAIN_
 
  > Add feature module name to the ***domains*** array.
 
