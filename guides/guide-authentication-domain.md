@@ -44,7 +44,7 @@ npm i -D @types/passport-jwt@^3.0.6 @types/passport-local@^1.0.34
 
 ---
 
-### `JWT CONFIGURATION`
+### `jwt configuration`
 
 ##### __ADD ENV VARIABLES__
 
@@ -53,10 +53,13 @@ npm i -D @types/passport-jwt@^3.0.6 @types/passport-local@^1.0.34
 
 ##### JWT CONFIGURATION ################################################################################
 
+### REQUIRED
+
+JWT_SECRET='My$deepest$Secret#123456789'
+
 ### OPTIONAL
 # OVERRIDE DEFAULT VALUES FROM `libs/api/config/features/src/lib/validation.schema.ts`
 
-# JWT_SECRET='My$deepest$Secret#123456789'
 # JWT_SIGN_OPTIONS_EXPIRES_IN=3600
 ```
 
@@ -70,16 +73,18 @@ npm i -D @types/passport-jwt@^3.0.6 @types/passport-local@^1.0.34
   api/config/features/src/lib/configs/jwt.configuration.ts
   --------------------------------------------------------------- */
 
-  // OPTIONAL
+  // REQUIRED
   JWT_SECRET: joiPassword
     .string()
+    .required()
     .minOfSpecialCharacters(2)
     .minOfLowercase(2)
     .minOfUppercase(2)
     .minOfNumeric(2)
     .noWhiteSpaces()
-    .default('My$deepest$Secret#123456789')
     .description('JWT secret'),
+
+  // OPTIONAL
   JWT_SIGN_OPTIONS_EXPIRES_IN: Joi.number()
     .positive()
     .default(3600)
@@ -378,13 +383,159 @@ nx generate @nrwl/nest:library --name=data-access --directory=api/domain/authent
 ##### __EDIT FILES__
 
 ```ts
+// libs/api/domain/authentication/data-access/src/lib/api-domain-authentication-data-access.module.ts
+
+import { Module } from '@nestjs/common';
+
+import { ApiDataAccessCoreModule } from '@wwwsolutions/api/data-access/core';
+
+import { UsersService } from '@wwwsolutions/api/domain/users/data-access';
+
+import { AuthenticationService } from './authentication.service';
+
+@Module({
+  imports: [ApiDataAccessCoreModule],
+  providers: [AuthenticationService, UsersService],
+  exports: [AuthenticationService],
+})
+export class ApiDomainAuthenticationDataAccessModule {}
+```
+
+```ts
 // xxxxxxxxxxxx
 ```
 
 ##### __CREATE FILES__
 
 ```ts
-// xxxxxxxxxxxx
+// libs/api/domain/authentication/data-access/src/lib/authentication.service.ts
+
+import {
+  BadRequestException,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
+
+import { PrismaDataService } from '@wwwsolutions/api/data-access/core';
+
+import { AuthenticationUtils } from '@wwwsolutions/shared/utils';
+
+import { User } from '@wwwsolutions/api/data-access/models';
+
+import {
+  UserToken,
+  UserLoginInput,
+  UserRegisterInput,
+} from '@wwwsolutions/api/domain/users/data-access';
+
+import { UsersService } from '@wwwsolutions/api/domain/users/data-access';
+
+import { Jwt } from './models/jwt.model';
+
+@Injectable()
+export class AuthenticationService {
+  private readonly logger = new Logger(AuthenticationService.name);
+
+  constructor(
+    private readonly data: PrismaDataService,
+    private readonly usersService: UsersService,
+    private readonly jwtService: JwtService
+  ) {}
+
+  // LOGIN USER
+  async login({ email, password }: UserLoginInput): Promise<UserToken> {
+    // find user
+    const found = await this.data.findUserByEmail(email);
+
+    if (!found) {
+      throw new NotFoundException(`User with email ${email} does not exist`);
+    }
+
+    // validate password
+    const isPasswordValid = await AuthenticationUtils.validate(
+      password,
+      found.password
+    );
+
+    if (!isPasswordValid) {
+      throw new Error(`Invalid password`);
+    }
+
+    // sign token
+    const signedToken = this.signToken(found.id);
+
+    // compose return object
+    const userToken = { user: found, token: signedToken };
+
+    return userToken;
+  }
+
+  // REGISTER USER
+  async register({ email, password }: UserRegisterInput): Promise<UserToken> {
+    // make sure email is unique, check database
+    const found = await this.data.findUserByEmail(email);
+
+    if (found) {
+      throw new BadRequestException(`Cannot register with email ${email}`);
+    }
+
+    // hash password
+    const hashedPassword = await AuthenticationUtils.hash(password);
+
+    // create and return new user with hashed pwd
+    const created = await this.data.createUser({
+      data: { email, password: hashedPassword },
+    });
+
+    // sign token
+    const signedToken = this.signToken(created.id);
+
+    // compose return object
+    const userToken = { user: created, token: signedToken };
+
+    return userToken;
+  }
+
+  // [HELPER METHODS]
+
+  // VALIDATE USER
+  async validateUser(userId: number): Promise<User | null> {
+    // TODO: check if user credentials has expired
+
+    const validated = await this.usersService.user({ where: { id: userId } });
+
+    return validated;
+  }
+
+  async validateUserByEmailAndPassword(
+    email: string,
+    password: string
+  ): Promise<User | null> {
+    throw new Error('Method not implemented.');
+  }
+
+  // SIGN TOKEN
+  signToken(userId: number): string {
+    const payload: Jwt = {
+      userId,
+      // TODO: extend token with metadata. example: role or isAdmin
+    };
+
+    const signed = this.jwtService.sign(payload);
+
+    return signed;
+  }
+}
+```
+
+```ts
+// libs/api/domain/authentication/data-access/src/lib/models/jwt.model.ts
+
+export class Jwt {
+  userId!: number;
+}
 ```
 
 ##### __EXPOSE PUBLIC API__

@@ -15,11 +15,10 @@
 
 ##### ADMIN CONFIGURATION ################################################################################
 
-### OPTIONAL
-# OVERRIDE DEFAULT VALUES FROM `libs/api/config/features/src/lib/validation.schema.ts`
+### REQUIRED
 
-# ADMIN_EMAIL='admin@example.com'
-# ADMIN_PASSWORD='password'
+ADMIN_EMAIL='admin@example.com'
+ADMIN_PASSWORD='password'
 ```
 
 ##### __ADD VALIDATION__
@@ -32,13 +31,13 @@
   api/config/features/src/lib/configs/admin.configuration.ts
   --------------------------------------------------------------- */
 
-  // OPTIONAL
+  // REQUIRED
   ADMIN_EMAIL: Joi.string()
     .email()
-    .default('admin@example.com')
+    .required()
     .description('API default admin email'),
   ADMIN_PASSWORD: Joi.string()
-    .default('password')
+    .required()
     .description('API default admin password'),
 ```
 
