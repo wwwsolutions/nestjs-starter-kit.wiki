@@ -22,7 +22,7 @@ npm i -D prisma @prisma/client prisma-nestjs-graphql
 nx generate @nrwl/nest:library --name=graphql-prisma --directory=api/integration --buildable --standaloneConfig --strict --tags=type:integration,scope:api --no-interactive
 ```
 
-##### Register Integration in `integration.configuration.ts`
+##### Register Integration in `integration.registration.ts`
 
 ##### Add Integration Config in `api/core/src/lib/main.ts`
 

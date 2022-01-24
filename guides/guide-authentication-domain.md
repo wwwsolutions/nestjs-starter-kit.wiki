@@ -362,6 +362,8 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
 // libs/api/domain/authentication/feature/src/index.ts
 
 export * from './lib/api-domain-authentication-feature.module';
+export * from './lib/decorators/ctx-user.decorator';
+export * from './lib/guards/gql-auth.guard';
 ```
 
 ## `api-domain-authentication-data-access`
@@ -397,10 +399,6 @@ import { AuthenticationService } from './authentication.service';
   exports: [AuthenticationService],
 })
 export class ApiDomainAuthenticationDataAccessModule {}
-```
-
-```ts
-// xxxxxxxxxxxx
 ```
 
 ##### _CREATE FILES_
@@ -548,7 +546,7 @@ export * from './lib/models/jwt.model;
 
 ---
 
-### _REGISTER DOMAIN_
+### Register domain
 
  > Add feature module name to the ***domains*** array.
 
@@ -560,3 +558,21 @@ import { ApiDomainAuthenticationFeatureModule } from '@wwwsolutions/api/domain/a
 export const domains: NestImportsType = [ApiDomainAuthenticationFeatureModule];
 ```
 
+### Implement PROTECTED|RESTRICTED API
+
+Utilize guards.
+
+```typescript
+// libs/api/domain/users/feature/src/lib/users.resolver.ts
+
+...
+import { UseGuards } from '@nestjs/common';
+import { GqlAuthGuard } from '@wwwsolutions/api/domain/authentication/feature';
+...
+
+...
+// [PROTECTED/RESTRICTED API]
+@UseGuards(GqlAuthGuard) // implement guard on class level | implement guard on method level
+@Resolver()
+...
+```
