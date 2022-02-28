@@ -31,8 +31,6 @@ Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
 
 ### *>* `.env files`
 
-### *>* `.env files`
-
 ##### *Generate library*
 
 ```bash

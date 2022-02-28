@@ -10,7 +10,7 @@
 ### Install Dependencies
 
 ```npm
-npm install @nestjs/passport passport-jwt passport-local
+npm install @nestjs/passport passport passport-jwt passport-local
 
 npm i -D @types/passport-jwt @types/passport-local
 ```
